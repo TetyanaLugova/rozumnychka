@@ -266,7 +266,7 @@ p { margin: 0; }
 .card__meta { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 18px; padding: 0; }
 .card__meta li { display: inline-flex; align-items: center; gap: 6px; background: var(--cream); border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: .88rem; color: var(--navy); }
 .card__meta .ic { width: 16px; height: 16px; }
-.card--cta { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; column-gap: 24px; align-items: center; text-decoration: none; padding: 30px 26px; background: linear-gradient(150deg, var(--green-soft), #FFF6DD); border: 2px dashed var(--green); color: inherit; }
+.card--cta { margin-top: 24px; display: grid; grid-template-columns: auto 1fr auto; column-gap: 24px; align-items: center; text-decoration: none; padding: 30px 26px; background: linear-gradient(150deg, var(--green-soft), #FFF6DD); border: 2px dashed var(--green); color: inherit; }
 .card--cta h3 { font-size: 1.35rem; color: var(--navy); }
 .card--cta .card__desc { margin: 6px 0 0; grid-column: 2; }
 .card--cta h3 { grid-column: 2; }
@@ -301,7 +301,6 @@ p { margin: 0; }
 .feature p { opacity: .82; font-size: .97rem; }
 
 /* ---------- Команда ---------- */
-.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
 .person { text-align: center; }
 .person__photo { max-width: 260px; margin: 0 auto 18px; aspect-ratio: 1; border-radius: 50% 50% 46% 54% / 56% 50% 50% 44%; background: var(--c1); overflow: hidden; transition: border-radius .6s var(--ease), transform .5s var(--spring); }
 .person__photo svg { width: 100%; height: 100%; transition: transform .5s var(--spring); }
@@ -486,7 +485,7 @@ body.no-scroll { overflow: hidden; }
 
   .about, .contacts { grid-template-columns: 1fr; }
   .about__media { max-width: 340px; }
-  .cards, .team { grid-template-columns: 1fr 1fr; }
+  .cards { grid-template-columns: 1fr 1fr; }
   .g-big { grid-column: 1 / -1; }
   .sky__letter { width: 42px; height: 42px; font-size: 1.25rem; }
   .cloud--2 { display: none; }
@@ -502,11 +501,10 @@ body.no-scroll { overflow: hidden; }
   .cloud--1 { width: 80px; }
   .stats { gap: 12px; }
   .stat { padding: 20px 16px; }
-  .features, .cards, .team { grid-template-columns: 1fr; }
+  .features, .cards { grid-template-columns: 1fr; }
   .card--cta { grid-template-columns: 1fr; row-gap: 10px; }
   .card--cta > * { grid-column: 1 !important; grid-row: auto !important; justify-self: start; }
   .slider { --h: 240px; --gap: 12px; }
-  .team { gap: 32px; }
   .form__row { grid-template-columns: 1fr; }
   .logo span { font-size: 1.15rem; }
   .sticker { right: -2%; font-size: .8rem; }
@@ -578,8 +576,7 @@ body.no-scroll { overflow: hidden; }
 @keyframes pulse-dot { 70% { box-shadow: 0 0 0 8px rgba(255, 201, 74, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 201, 74, 0); } }
 @media (max-width: 560px) {
   .promo { right: 12px; left: 12px; bottom: 12px; width: auto; }
-  .promo__card { display: grid; grid-template-columns: 96px 1fr; }
-  .promo__img { height: 100%; min-height: 100%; }
+  .promo__img { display: none; }
   .promo__body { padding: 12px 14px 14px; }
   .promo__body h3 { font-size: 1rem; margin-top: 8px; padding-right: 26px; }
   .promo__body p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .85rem; }
@@ -593,7 +590,7 @@ body.no-scroll { overflow: hidden; }
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px 2px 8px; outline: none; }
 .carousel__track::-webkit-scrollbar { display: none; }
 .carousel__track:focus-visible { box-shadow: 0 0 0 3px var(--green-soft); border-radius: var(--radius); }
-.carousel .review { scroll-snap-align: start; }
+.carousel__track > * { scroll-snap-align: start; }
 .review__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-right: 36px; }
 .review__tag { background: #fff; color: var(--navy); font-weight: 800; font-size: .78rem; padding: 4px 10px; border-radius: 999px; border: 2px solid var(--line); }
 .review p { margin: 0; font-size: .97rem; line-height: 1.6; }
@@ -608,3 +605,21 @@ body.no-scroll { overflow: hidden; }
 @media (max-width: 960px) { .carousel { --per: 2; } }
 @media (max-width: 640px) { .carousel { --per: 1; --gap: 14px; } .carousel__track { grid-auto-columns: 88%; } }
 @media (prefers-reduced-motion: reduce) { .carousel__track { scroll-behavior: auto; } }
+
+/* ---------- Мобільна «колода» карток напрямків ---------- */
+@media (max-width: 560px) {
+  .cards { display: block; perspective: none; }
+  .cards .card {
+    position: sticky; top: calc(var(--header-h) + 34px);
+    margin-bottom: 22px; transform-origin: 50% 0;
+    transform: translateY(calc(var(--d, 0) * -12px)) scale(var(--s, 1));
+    filter: brightness(var(--b, 1)); opacity: var(--o, 1);
+    box-shadow: 0 -10px 24px -18px rgba(26, 46, 107, .35);
+    transition: border-color .35s;
+  }
+  .cards .card:last-child { margin-bottom: 0; }
+}
+
+/* Карусель педагогів */
+.carousel--team .carousel__track { padding-block: 14px 10px; }
+.carousel--team .person { padding: 0 6px; }

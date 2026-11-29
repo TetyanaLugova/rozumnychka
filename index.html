@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=202611291244">
+  <link rel="stylesheet" href="css/style.css?v=202611291256">
 
   <!-- Структуровані дані (Schema.org) — оновити адресу/телефон після отримання від замовниці -->
   <script type="application/ld+json">
@@ -200,6 +200,12 @@
 
 
       <div class="cards" id="cards"><!-- рендериться з js/main.js --></div>
+      <a class="card card--cta reveal" id="cards-cta" href="#signup">
+        <span class="card__cta-ic" aria-hidden="true">🌱</span>
+        <h3>Не знаєте, що обрати?</h3>
+        <p class="card__desc">Розкажіть нам про дитину — порадимо програму за віком та інтересами й запросимо на пробне заняття.</p>
+        <span class="btn btn--navy">Підібрати заняття <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </a>
     </div>
     <svg class="wave" style="color:var(--navy)"><use href="#wave-a"/></svg>
   </section>
@@ -240,28 +246,35 @@
     <div class="container">
       <span class="chip reveal">04 / Наша команда</span>
       <h2 class="reveal">Педагоги, яким довіряють</h2>
-      <div class="team">
-        <article class="person reveal">
-          <div class="person__photo" style="--c1:#FCE1EE;--c2:#E06BAA">
-            <img src="assets/img/teacher-1.jpg" alt="Педагог 01" width="533" height="800" loading="lazy" decoding="async">
-          </div>
-          <h3>Педагог 01</h3>
-          <p>Ім'я та спеціалізація</p>
-        </article>
-        <article class="person reveal">
-          <div class="person__photo" style="--c1:#E4F1D9;--c2:#6AAA45">
-            <img src="assets/img/teacher-2.jpg" alt="Педагог 02" width="533" height="800" loading="lazy" decoding="async">
-          </div>
-          <h3>Педагог 02</h3>
-          <p>Ім'я та спеціалізація</p>
-        </article>
-        <article class="person reveal">
-          <div class="person__photo" style="--c1:#DFE6F7;--c2:#253F8C">
-            <img src="assets/img/teacher-3.jpg" alt="Педагог 03" width="533" height="800" loading="lazy" decoding="async">
-          </div>
-          <h3>Педагог 03</h3>
-          <p>Ім'я та спеціалізація</p>
-        </article>
+      <div class="carousel carousel--team reveal" data-carousel>
+        <div class="carousel__track" tabindex="0" role="region" aria-label="Педагоги центру — гортайте">
+          <article class="person">
+            <div class="person__photo" style="--c1:#FCE1EE;--c2:#E06BAA">
+              <img src="assets/img/teacher-1.jpg" alt="Педагог 01" width="533" height="800" loading="lazy" decoding="async">
+            </div>
+            <h3>Педагог 01</h3>
+            <p>Ім'я та спеціалізація</p>
+          </article>
+          <article class="person">
+            <div class="person__photo" style="--c1:#E4F1D9;--c2:#6AAA45">
+              <img src="assets/img/teacher-2.jpg" alt="Педагог 02" width="533" height="800" loading="lazy" decoding="async">
+            </div>
+            <h3>Педагог 02</h3>
+            <p>Ім'я та спеціалізація</p>
+          </article>
+          <article class="person">
+            <div class="person__photo" style="--c1:#DFE6F7;--c2:#253F8C">
+              <img src="assets/img/teacher-3.jpg" alt="Педагог 03" width="533" height="800" loading="lazy" decoding="async">
+            </div>
+            <h3>Педагог 03</h3>
+            <p>Ім'я та спеціалізація</p>
+          </article>
+        </div>
+        <div class="carousel__nav">
+          <button class="carousel__btn" type="button" data-dir="-1" aria-label="Попередній педагог"><svg class="ic" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+          <div class="carousel__dots" aria-hidden="true"></div>
+          <button class="carousel__btn" type="button" data-dir="1" aria-label="Наступний педагог"><svg class="ic"><use href="#i-arrow"/></svg></button>
+        </div>
       </div>
     </div>
     <svg class="wave" style="color:var(--pink-soft)"><use href="#wave-a"/></svg>
@@ -492,6 +505,6 @@
 
 <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
-<script src="js/main.js?v=202611291244" defer></script>
+<script src="js/main.js?v=202611291256" defer></script>
 </body>
 </html>

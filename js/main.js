@@ -214,7 +214,7 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   function renderCards() {
     cardsEl.innerHTML = allCourses.map((c, i) => `
-      <button class="card reveal" data-course="${c.id}" aria-haspopup="dialog">
+      <button class="card reveal" data-course="${c.id}" aria-haspopup="dialog" style="--i:${i}">
         <div class="card__art" style="--c:${c.bg}" aria-hidden="true">${c.img
           ? `<img src="${c.img}" alt="" loading="lazy" decoding="async">`
           : SHAPES[i % 3](PALETTE[i % 3])}<span class="card__badge">${esc(c.age)}</span></div>
@@ -227,15 +227,38 @@
           </ul>` : ''}
           <span class="card__more"><span>Пробне — <b>${esc(c.from)}</b></span><span class="card__link">Детальніше <svg class="ic"><use href="#i-up"/></svg></span></span>
         </div>
-      </button>`).join('') + `
-      <a class="card card--cta reveal" href="#signup" data-pick-course="">
-        <span class="card__cta-ic" aria-hidden="true">🌱</span>
-        <h3>Не знаєте, що обрати?</h3>
-        <p class="card__desc">Розкажіть нам про дитину — порадимо програму за віком та інтересами й запросимо на пробне заняття.</p>
-        <span class="btn btn--navy">Підібрати заняття <svg class="ic"><use href="#i-arrow"/></svg></span>
-      </a>`;
+      </button>`).join('');
   }
   renderCards();
+
+  // Мобільна «колода»: кожна наступна картка наїжджає на попередню.
+  // Над верхньою видно лише 2 краї попередніх; глибші плавно зникають.
+  const deckMq = matchMedia('(max-width: 560px)');
+  let deckRaf = 0;
+  const updateDeck = () => {
+    deckRaf = 0;
+    const cards = $$('.card', cardsEl);
+    const on = deckMq.matches && !reduce;
+    const rects = on ? cards.map((c) => c.getBoundingClientRect()) : [];
+    cards.forEach((c, k) => {
+      let depth = 0;
+      if (on) {
+        for (let j = k + 1; j < cards.length; j++) {
+          depth += Math.min(1, Math.max(0, (rects[k].bottom - rects[j].top) / rects[k].height));
+        }
+        depth = Math.min(depth, 3);
+      }
+      c.style.setProperty('--d', depth.toFixed(3));
+      c.style.setProperty('--s', (1 - Math.min(depth, 2) * 0.04).toFixed(3));
+      c.style.setProperty('--b', (1 - Math.min(depth, 2) * 0.03).toFixed(3));
+      c.style.setProperty('--o', Math.max(0, Math.min(1, 3 - depth)).toFixed(3));
+    });
+  };
+  const queueDeck = () => { if (!deckRaf) deckRaf = requestAnimationFrame(updateDeck); };
+  addEventListener('scroll', queueDeck, { passive: true });
+  addEventListener('resize', queueDeck);
+  deckMq.addEventListener('change', queueDeck);
+  queueDeck();
 
   let lastFocus = null;
   function openModal(modal) {
@@ -426,8 +449,7 @@
     setTimeout(() => { box.hidden = false; requestAnimationFrame(() => box.classList.add('is-in')); }, reduce ? 0 : 2500);
   })();
 
-  cardsEl.addEventListener('click', (e) => {
-    if (!e.target.closest('.card--cta')) return;
+  $('#cards-cta').addEventListener('click', () => {
     form.hidden = false; $('.form-success').hidden = true;
     select.value = '';
   });
