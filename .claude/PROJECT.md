@@ -87,6 +87,9 @@ Breakpoints: 1024 (планшет landscape), 860 (планшет / бургер
 - «✕» згортає в рожеву кнопку «🎨 Майстер-клас» (стан у localStorage окремо для кожного `id`).
 - «Записатися» додає подію в список напрямків форми, обирає її та прокручує до форми.
 
+## Кеш (GitHub Pages)
+- GitHub Pages кешує файли на 10 хв, тому CSS/JS підключені з `?v=РРРРММДДГГХХ`. Після змін у `css/style.css` чи `js/main.js` — оновити це число в `index.html`, `offer.html`, `privacy.html` (у WordPress — через `filemtime()` у `wp_enqueue_*`).
+
 ## TODO (наступні етапи)
 - [ ] Оригінальний логотип (SVG/PNG) → `assets/logo.svg`, favicon, `assets/og-image.jpg` (1200×630).
 - [ ] Реальні тексти, напрямки, розклад, ціни → `COURSES` у `js/main.js`.
