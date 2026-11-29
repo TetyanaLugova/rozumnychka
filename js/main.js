@@ -381,8 +381,10 @@
 
     const KEY = `rz-promo-min:${data.id || data.title}`;
     const store = {
-      get: () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } },
-      set: (v) => { try { v ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) { /* ігноруємо */ } },
+      // sessionStorage: згорнуте вікно пам'ятається лише до закриття вкладки,
+      // при новому заході на сайт анонс знову відкритий
+      get: () => { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } },
+      set: (v) => { try { v ? sessionStorage.setItem(KEY, '1') : sessionStorage.removeItem(KEY); } catch (e) { /* ігноруємо */ } },
     };
 
     box.innerHTML = `
