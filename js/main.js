@@ -228,11 +228,11 @@
           <span class="card__more"><span>Пробне — <b>${esc(c.from)}</b></span><span class="card__link">Детальніше <svg class="ic"><use href="#i-up"/></svg></span></span>
         </div>
       </button>`).join('') + `
-      <a class="card card--cta reveal" href="#signup">
+      <a class="card card--cta reveal" href="#signup" data-pick-course="">
         <span class="card__cta-ic" aria-hidden="true">🌱</span>
         <h3>Не знаєте, що обрати?</h3>
-        <p class="card__desc">Запишіться на пробне заняття — підкажемо програму за віком і характером дитини.</p>
-        <span class="btn btn--navy">Записатися <svg class="ic"><use href="#i-arrow"/></svg></span>
+        <p class="card__desc">Розкажіть нам про дитину — порадимо програму за віком та інтересами й запросимо на пробне заняття.</p>
+        <span class="btn btn--navy">Підібрати заняття <svg class="ic"><use href="#i-arrow"/></svg></span>
       </a>`;
   }
   renderCards();
@@ -424,6 +424,12 @@
     setTimeout(() => { box.hidden = false; requestAnimationFrame(() => box.classList.add('is-in')); }, reduce ? 0 : 2500);
   })();
 
+  cardsEl.addEventListener('click', (e) => {
+    if (!e.target.closest('.card--cta')) return;
+    form.hidden = false; $('.form-success').hidden = true;
+    select.value = '';
+  });
+
   $('#cm-signup').addEventListener('click', () => {
     closeModal(courseModal, false);
     form.hidden = false; $('.form-success').hidden = true;
@@ -522,7 +528,7 @@
     });
 
     document.addEventListener('pointermove', (e) => {
-      const el = e.target.closest('.tilt, .card');
+      const el = e.target.closest('.tilt, .card:not(.card--cta)');
       $$('.is-tilting').forEach((t) => { if (t !== el) { t.classList.remove('is-tilting'); t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); } });
       if (!el) return;
       const r = el.getBoundingClientRect();
