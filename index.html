@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Розумничка — дитячий центр розвитку в Ірпені | Мінісадок, англійська, розвиток</title>
-  <meta name="description" content="Дитячий центр розвитку «Розумничка» в Ірпені: мінісадок для дітей 3–6 років, англійська мова, підготовка до школи та розвивальні заняття у невеликих групах. Запишіться на пробне заняття.">
-  <meta name="keywords" content="дитячий центр Ірпінь, мінісадок Ірпінь, англійська для дітей Ірпінь, підготовка до школи, розвивальні заняття, Розумничка">
+  <meta name="description" content="Дитячий центр розвитку «Розумничка» в Ірпені: ранній розвиток від 1,5 року, міні-ясла, міні-сад, підготовка до школи та англійська мова у невеликих групах. Запишіться на пробне заняття.">
+  <meta name="keywords" content="дитячий центр Ірпінь, мінісадок Ірпінь, міні-ясла Ірпінь, ранній розвиток Ірпінь, англійська для дітей Ірпінь, підготовка до школи, розвивальні заняття, Розумничка">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#253F8C">
   <link rel="canonical" href="https://tetyanalugova.github.io/rozumnychka/">
@@ -35,16 +35,16 @@
     "description": "Дитячий центр розвитку: мінісадок, англійська мова, розвивальні заняття.",
     "url": "https://tetyanalugova.github.io/rozumnychka/",
     "logo": "https://tetyanalugova.github.io/rozumnychka/assets/logo.svg",
-    "telephone": "+380000000000",
+    "telephone": "+380974682088",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Ірпінь",
       "addressRegion": "Київська область",
       "addressCountry": "UA",
-      "streetAddress": "вул. Уточнюється"
+      "streetAddress": "вул. Літературна, 2д/1"
     },
     "openingHours": "Mo-Fr 08:30-19:00",
-    "sameAs": ["https://www.instagram.com/"]
+    "sameAs": ["https://www.instagram.com/rozymnuchka.irpin/"]
   }
   </script>
 </head>
@@ -194,17 +194,10 @@
     <div class="container">
       <span class="chip reveal">02 / Напрямки</span>
       <h2 class="reveal">Знайдіть заняття для своєї дитини</h2>
-      <p class="section__sub reveal">Оберіть напрямок і відкрийте картку, щоб дізнатися деталі: розклад, вік та вартість.</p>
+      <p class="section__sub reveal">Відкрийте картку, щоб дізнатися деталі: розклад, вік та вартість.</p>
 
-      <div class="tabs reveal" role="tablist" aria-label="Напрямки">
-        <span class="tabs__pill" aria-hidden="true"></span>
-        <button role="tab" class="tab is-active" aria-selected="true" data-tab="minisad">Мінісад</button>
-        <button role="tab" class="tab" aria-selected="false" data-tab="english">Англійська</button>
-        <button role="tab" class="tab" aria-selected="false" data-tab="dev">Розвиток</button>
-      </div>
 
-      <div class="cards" id="cards" aria-live="polite"><!-- рендериться з js/main.js --></div>
-      <p class="hint">Натисніть на картку, щоб побачити опис, розклад та вартість заняття.</p>
+      <div class="cards" id="cards"><!-- рендериться з js/main.js --></div>
     </div>
     <svg class="wave" style="color:var(--navy)"><use href="#wave-a"/></svg>
   </section>
@@ -309,23 +302,46 @@
     <div class="container">
       <span class="chip reveal">06 / Відгуки</span>
       <h2 class="reveal">Що говорять батьки</h2>
-      <div class="reviews">
-        <blockquote class="review tilt reveal">
-          <div class="stars" aria-label="5 з 5">★★★★★</div>
-          <p>Тут буде реальний відгук батьків про навчання та атмосферу центру.</p>
-          <footer><span class="avatar" style="background:var(--green)">О</span><span><b>Олена</b><small>мама Софійки, 4 роки</small></span></footer>
-        </blockquote>
-        <blockquote class="review tilt reveal">
-          <div class="stars" aria-label="5 з 5">★★★★★</div>
-          <p>Тут буде реальний відгук батьків про навчання та атмосферу центру.</p>
-          <footer><span class="avatar" style="background:var(--pink)">А</span><span><b>Андрій</b><small>тато Марка, 5 років</small></span></footer>
-        </blockquote>
-        <blockquote class="review tilt reveal">
-          <div class="stars" aria-label="5 з 5">★★★★★</div>
-          <p>Тут буде реальний відгук батьків про навчання та атмосферу центру.</p>
-          <footer><span class="avatar" style="background:var(--navy)">І</span><span><b>Ірина</b><small>мама Тимура, 3 роки</small></span></footer>
-        </blockquote>
+      <div class="carousel reveal" data-carousel>
+        <div class="carousel__track" tabindex="0" role="region" aria-label="Відгуки батьків — гортайте">
+          <blockquote class="review">
+            <div class="review__top"><div class="stars" aria-label="5 з 5">★★★★★</div><span class="review__tag">Підготовка до школи</span></div>
+            <p>Дуже вдячні найкращому педагогу за сильну підготовку до школи нашої дитини. За рік навчання дитина вивчила всі літери і правильне їх написання, почала не тільки складати склади, а взагалі усвідомлено і вдумливо читати після декількох занять. Навчилася робити звуковий аналіз слів, складати речення по картинках. Завдяки курсу в Насті сформувалась цікавість до знань і любов до математики. Дуже цікава і насичена програма, матеріали змістовні, пізнавальні, з креативними завданнями. Не втомлюємося дякувати і рекомендувати курс «Підготовка до школи».</p>
+            <footer><span class="avatar" style="background:var(--green)">Н</span><span><b>Мама Насті</b><small>підготовка до школи</small></span></footer>
+          </blockquote>
+          <blockquote class="review">
+            <div class="review__top"><div class="stars" aria-label="5 з 5">★★★★★</div><span class="review__tag">Ранній розвиток</span></div>
+            <p>Почали займатись за програмою «Ранній розвиток» у 2 рочки. За два роки моя дочка покращила своє мовлення, розвивала логіку та творчість, робила перші кроки у вивченні англійської мови! Заняття завжди були цікавими, адже розвиток міксували з музичними і танцювальними хвилинками, всілякими іграми. Я довго шукала в Ірпені розвивашки для такого віку, та всі вони більше нагадували набір майстер-класів. Вже після першого заняття я зрозуміла, що моя дочка відвідує найсильніші і найкращі курси.</p>
+            <footer><span class="avatar" style="background:var(--pink)">І</span><span><b>Іра</b><small>мама Анастасії, 5 років</small></span></footer>
+          </blockquote>
+          <blockquote class="review">
+            <div class="review__top"><div class="stars" aria-label="5 з 5">★★★★★</div><span class="review__tag">Підготовка до школи</span></div>
+            <p>Хочу подякувати Альоні за таку майстерність у підборі матеріалу для навчання! На занятті дитина і пише, і малює, і вчиться читати. Особисто мені подобається, що заняття поєднують у собі навички письма, читання і математики. Давід завжди йде із задоволенням, бо має час на спілкування з друзями, а потім всі весело й дружно працюють над вивченням нової літери. Коли ми прийшли на курс, то знали лише букви, а зараз Давід уже читає і вправно рахує вирази. Величезне дякую за Вашу роботу!</p>
+            <footer><span class="avatar" style="background:var(--navy)">Д</span><span><b>Мама Давіда</b><small>підготовка до школи</small></span></footer>
+          </blockquote>
+          <blockquote class="review">
+            <div class="review__top"><div class="stars" aria-label="5 з 5">★★★★★</div><span class="review__tag">Ранній розвиток</span></div>
+            <p>Ми почали ходити до Альони у віці 2,5 року на ранній розвиток. Дитині дуже подобалось, вона завжди з задоволенням ходила. Навчилась розрізняти кольори (хоча майже не говорила ще на той час), рахувати, показуючи пальчиком, навчилась чергуванню і правильно тримати олівець — це найбільший плюс і бонус був для нас. Весь світ почекає, ми всі плани відмінимо, але до Альони на заняття прийдемо. Дуже вдячні за вклад у розвиток нашої дитини!</p>
+            <footer><span class="avatar" style="background:var(--yellow)">Е</span><span><b>Мама Емілії</b><small>ранній розвиток</small></span></footer>
+          </blockquote>
+          <blockquote class="review">
+            <div class="review__top"><div class="stars" aria-label="5 з 5">★★★★★</div><span class="review__tag">Підготовка до школи</span></div>
+            <p>Дуже рада, що Ліда потрапила до вас на підготовчий курс до школи! Рада, що певну сферу розвитку своїх дітей можу довірити професіоналам і не тягти сама. Лідія рік тому знала приблизно 3 букви, а зараз у школі на співбесіді нам зробили великий комплімент щодо читання, математики та логіки. Дитина повністю готова до школи! Сподобалось, як обережно й ненав’язливо її підготували до домашніх завдань: зараз не доводиться нагадувати, вона сама сідає за д/з. Дуже вдячна, що навіть коли діти не хочуть іти на заняття, вони бачать вас — і з радістю йдуть.</p>
+            <footer><span class="avatar" style="background:var(--green)">Л</span><span><b>Мама Лідії</b><small>підготовка до школи</small></span></footer>
+          </blockquote>
+          <blockquote class="review">
+            <div class="review__top"><div class="stars" aria-label="5 з 5">★★★★★</div><span class="review__tag">Підготовка до школи</span></div>
+            <p>У Олени є спеціальна методика навчання і, звичайно, домашні завдання, щоб підкріпити вивчене на уроці. Є робочі листи, за якими дитина вивчала букви, вчилася читати, рахувати, і різні розвивальні завдання, які виконували на занятті. По цих робочих аркушах дитина легше запам’ятовувала інформацію. Ми задоволені роботою педагога Олени і результатом. Плануємо продовжити навчання і рекомендуємо її як професійного педагога з підготовки до школи!</p>
+            <footer><span class="avatar" style="background:var(--pink)">І</span><span><b>Ірина</b><small>підготовка до школи</small></span></footer>
+          </blockquote>
+        </div>
+        <div class="carousel__nav">
+          <button class="carousel__btn" type="button" data-dir="-1" aria-label="Попередній відгук"><svg class="ic" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+          <div class="carousel__dots" aria-hidden="true"></div>
+          <button class="carousel__btn" type="button" data-dir="1" aria-label="Наступний відгук"><svg class="ic"><use href="#i-arrow"/></svg></button>
+        </div>
       </div>
+      <p class="reviews__more reveal">Більше відгуків — в актуальному «Відгуки» в нашому <a href="https://www.instagram.com/rozymnuchka.irpin/" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
     <svg class="wave" style="color:var(--yellow-soft)"><use href="#wave-a"/></svg>
   </section>
@@ -369,7 +385,7 @@
             <label class="pill"><input type="radio" name="time" value="evening"><span>🌙 Ввечері</span></label>
           </fieldset>
           <label>Коментар<textarea name="comment" rows="3" placeholder="Що важливо знати про дитину? (необов'язково)"></textarea></label>
-          <label class="check"><input type="checkbox" name="agree" required checked><span>Погоджуюся на обробку персональних даних</span></label>
+          <label class="check"><input type="checkbox" name="agree" required checked><span>Погоджуюся на обробку персональних даних відповідно до <a href="privacy.html" target="_blank">політики конфіденційності</a></span></label>
           <button class="btn btn--pink btn--block btn--send" type="submit">
             <span>Надіслати заявку</span>
             <svg class="send-plane"><use href="#i-plane"/></svg>
@@ -394,9 +410,9 @@
         <span class="chip chip--white">08 / Контакти</span>
         <h2>Завітайте до нас!</h2>
         <ul class="contacts__list">
-          <li><svg class="ic"><use href="#i-pin"/></svg> м. Ірпінь, адреса уточнюється</li>
-          <li><svg class="ic"><use href="#i-phone"/></svg> <a href="tel:+380000000000">+38 (0__) ___-__-__</a></li>
-          <li><svg class="ic"><use href="#i-insta"/></svg> <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a> · месенджери</li>
+          <li><svg class="ic"><use href="#i-pin"/></svg> м. Ірпінь, вул. Літературна (колишня Чехова), 2д/1</li>
+          <li><svg class="ic"><use href="#i-phone"/></svg> <span>097 468 20 88 · <a href="viber://chat?number=%2B380974682088">Viber</a> / <a href="https://t.me/+380974682088" target="_blank" rel="noopener">Telegram</a> <small>(лише повідомлення)</small></span></li>
+          <li><svg class="ic"><use href="#i-insta"/></svg> <a href="https://www.instagram.com/rozymnuchka.irpin/" target="_blank" rel="noopener">Instagram</a></li>
           <li><svg class="ic"><use href="#i-clock"/></svg> Пн–Пт · 08:30–19:00</li>
         </ul>
         <a href="#signup" class="btn btn--navy magnetic">Записатися на заняття <svg class="ic"><use href="#i-arrow"/></svg></a>
@@ -415,7 +431,13 @@
     <nav class="footer__nav" aria-label="Нижнє меню">
       <a href="#about">Про нас</a><a href="#directions">Напрямки</a><a href="#team">Команда</a><a href="#reviews">Відгуки</a><a href="#signup">Запис</a><a href="#contacts">Контакти</a>
     </nav>
-    <p class="footer__copy">© <span id="year">2026</span> Дитячий центр розвитку «Розумничка», Ірпінь</p>
+    <div class="footer__bottom">
+      <p class="footer__copy">© <span id="year">2026</span> Дитячий центр розвитку «Розумничка», Ірпінь</p>
+      <nav class="footer__legal" aria-label="Документи">
+        <a href="privacy.html">Політика конфіденційності</a>
+        <a href="offer.html">Договір публічної оферти</a>
+      </nav>
+    </div>
   </div>
 </footer>
 
@@ -430,17 +452,41 @@
       <p id="cm-age-sub">Для дітей 3–6 років</p>
     </div>
     <div class="modal__body">
-      <h4>Знайомство з програмою</h4>
+      <h4>У програмі</h4>
       <p id="cm-desc"></p>
       <div class="facts">
-        <div><small>Вік</small><b id="cm-age"></b></div>
-        <div><small>Розклад</small><b id="cm-schedule"></b></div>
-        <div><small>Вартість</small><b id="cm-price"></b></div>
+        <div><small>Тривалість</small><b id="cm-duration"></b></div>
+        <div><small>У групі</small><b id="cm-group"></b></div>
       </div>
+      <h4>Розклад</h4>
+      <div class="sched" id="cm-schedule"></div>
+      <h4>Вартість</h4>
+      <ul class="prices" id="cm-price"></ul>
       <button class="btn btn--navy btn--block" id="cm-signup">Записатися на заняття <svg class="ic"><use href="#i-arrow"/></svg></button>
     </div>
   </div>
 </div>
+
+<!--
+  АНОНС (майстер-клас, подія) — вікно в правому нижньому куті.
+  Дані беруться з JSON нижче. У WordPress цей <script> виводитиме PHP з полів адмінки.
+  Вікно НЕ показується, якщо: JSON порожній / немає title / дата "ends" вже минула.
+  Поля: id (унікальний, щоб «закрито» запам'ятовувалось окремо для кожної події),
+        title, date (текст для показу), description, price, image, ends (ISO: 2026-12-20T13:00),
+        imagePosition — необов'язково, яку частину фото показувати: "50% 30%" (за замовч.), "50% 0%" = верх.
+-->
+<script type="application/json" id="promo-data">
+{
+  "id": "mk-2026-12-20",
+  "title": "Новорічний майстер-клас «Ялинкова іграшка»",
+  "date": "20 грудня, 11:00",
+  "description": "Створюємо власну ялинкову прикрасу з фетру та фарб. Усі матеріали надаємо, діти забирають іграшку додому.",
+  "price": "350 грн",
+  "image": "assets/img/promo-demo.jpg",
+  "ends": "2026-12-20T13:00"
+}
+</script>
+<aside class="promo" id="promo" hidden aria-labelledby="promo-title"></aside>
 
 <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 

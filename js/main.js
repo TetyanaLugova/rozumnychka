@@ -9,53 +9,81 @@
   const rand = (a, b) => a + Math.random() * (b - a);
 
   /* =========================================================
-     Дані напрямків (демо — замінити на реальні)
+     Дані напрямків (джерело — описи від центру)
+     schedule: групи рядків; title групи — необов'язковий
      ========================================================= */
-  const COURSES = {
-    minisad: {
-      color: '#253F8C',
-      items: [
-        { id: 'minisadok', title: 'Мінісадок', age: '3–6 років', schedule: 'Пн–Пт · 09:00–13:00', price: 'Уточнюється', bg: '#EAF4E1', img: 'assets/img/minisad.jpg',
-          short: 'Комплексний розвиток, ігри, спілкування та творчість.',
-          desc: 'Ігрове навчання, творчість, розвиток комунікації та самостійності у невеликій групі.' },
-        { id: 'minyasla', title: 'Міні-ясла', age: '2–3 роки', schedule: 'Пн–Пт · 09:00–12:00', price: 'Уточнюється', bg: '#FCE8F2', img: 'assets/img/nursery.jpg',
-          short: 'М’яка адаптація та перші кроки до самостійності.',
-          desc: 'Турботливий простір для наймолодших: режим, ігри, сенсорика та знайомство з іншими дітьми.' },
-        { id: 'half-day', title: 'Група неповного дня', age: '3–5 років', schedule: 'Пн–Пт · 15:00–18:00', price: 'Уточнюється', bg: '#E3E9F8', img: 'assets/img/half-day.jpg',
-          short: 'Розвиток та адаптація у невеликій групі.',
-          desc: 'Вечірня група для тих, хто хоче поєднати розвиток, творчість та спілкування з однолітками.' },
+  const COURSES = [
+    { id: 'early', title: 'Ранній розвиток', age: '1,5–3 роки', bg: '#FCE8F2', img: 'assets/img/early.jpg',
+      short: 'Мовлення, моторика, пам’ять і перші математичні уявлення — через гру.',
+      program: 'Розвиток мовлення та дрібної моторики; розвиток математичних уявлень, пам’яті та мислення; музична, пальчикова гімнастика; вправи на крупну моторику.',
+      duration: '45 хв', group: 'до 5 дітей', from: '250 грн',
+      schedule: [{ rows: [['Пн, Ср', '10:00', '1,5–2 роки'], ['Пн, Ср', '11:00', '2–3 роки']] }],
+      prices: [['Перше пробне заняття', '250 грн'], ['Абонемент · 8 занять', '2300 грн'], ['Разове відвідування', '400 грн']] },
+
+    { id: 'nursery', title: 'Міні-ясла', age: '1,8–3,5 року', bg: '#FFF1CC', img: 'assets/img/nursery.jpg',
+      short: 'Два розвивальні заняття з перервою на перекус — під наглядом педагога, без мами.',
+      program: 'Два розвивальні за віком спарені заняття (по 45 хв) з невеликою перервою (15 хв) для перекусу. Перебування під наглядом педагога, без супроводу мами.',
+      duration: '1 год 45 хв', group: 'до 5 дітей', from: '300 грн',
+      schedule: [{ rows: [['Вт, Чт, Пт', '10:00–11:45']] }],
+      prices: [['Перше пробне заняття · 1 год', '300 грн'], ['Перше пробне заняття · 2 год', '400 грн'], ['Абонемент · 24 заняття', '3800 грн'], ['Разове відвідування', '500 грн']] },
+
+    { id: 'minisad', title: 'Міні-сад', age: '3,5–6 років', bg: '#EAF4E1', img: 'assets/img/minisad.jpg',
+      short: 'Читання, математика, англійська, лего й прогулянки — 4 години щодня.',
+      program: 'Вивчення букв, навчання читанню; розуміння простих математичних понять; лего-конструювання; англійська мова; малювання та творчість; вільна гра та прогулянки на свіжому повітрі.',
+      duration: '4 год', group: 'до 7 дітей', from: '400 грн',
+      schedule: [{ rows: [['Пн–Пт', '09:30–13:30']] }],
+      prices: [['Перший пробний день', '400 грн'], ['Разове відвідування · день', '600 грн'], ['Абонемент · 20 днів', '6800 грн']] },
+
+    { id: 'lego', title: 'LEGO LAND', age: '3,5–5 років', bg: '#FFF1CC', img: 'assets/img/lego.jpg',
+      short: 'Будуємо з Lego Duplo, вигадуємо історії та граємо в сюжетні ігри.',
+      program: 'На заняттях діти стають будівельниками, архітекторами й творцями: вчаться вибудовувати сюжетно-рольову гру з кубиками та пластинками Lego Duplo. Конструювання розвиває моторику рук, логічне мислення, увагу й посидючість, творчий підхід, математичні навички та орієнтування в просторі, а ще вчить працювати в команді.',
+      from: '250 грн',
+      prices: [['Перше пробне заняття', '250 грн'], ['Абонемент · 4 заняття', '1300 грн'], ['Разове заняття', '400 грн'], ['Індивідуальне заняття', '400 грн']] },
+
+    { id: 'travel', title: 'Мандрівка навколо світу', age: '4–6 років', bg: '#E3E9F8', img: 'assets/img/about.jpg',
+      short: 'Щоразу — нова країна: глобус, мапа, прапори, традиції та творчі завдання.',
+      program: 'Діти «подорожують» країнами світу: знайомляться з їхньою природою, тваринами, традиціями та символами, працюють з глобусом, мапою й прапорами та виконують тематичні творчі завдання.',
+      from: '250 грн',
+      prices: [['Перше пробне заняття', '250 грн'], ['Абонемент · 4 заняття', '1300 грн'], ['Разове заняття', '400 грн'], ['Індивідуальне заняття', '400 грн']] },
+
+    { id: 'drawing', title: 'Малювання', age: '4–6 років', bg: '#FCE8F2', img: 'assets/img/drawing.jpg',
+      short: 'Творчі заняття різними техніками для фантазії, моторики та відчуття кольору.',
+      program: 'Малювання різними матеріалами й техніками. Творчість розвиває фантазію, дрібну моторику, відчуття кольору та впевненість у власних ідеях.',
+      from: '250 грн',
+      prices: [['Перше пробне заняття', '250 грн'], ['Абонемент · 4 заняття', '1300 грн'], ['Разове заняття', '400 грн'], ['Індивідуальне заняття', '400 грн']] },
+
+    { id: 'school-prep', title: 'Підготовка до школи', age: '4–6 років', bg: '#E3E9F8', img: 'assets/img/school.jpg',
+      short: 'Букви й читання, письмо в зошитах, склад числа та задачі в межах 10.',
+      program: 'Вивчення букв, навчання читанню; письмо в зошитах у косу лінію та клітинку; вивчення складу числа, розв’язування задач і прикладів у межах 10.',
+      duration: '45 хв', group: 'до 8 дітей', from: '250 грн',
+      schedule: [
+        { title: 'За два роки до 1 класу (4–5 років)', rows: [['Вт, Чт', '17:00']] },
+        { title: 'За рік до 1 класу (5–6 років)', rows: [['Пн, Ср', '17:00'], ['Пн, Ср', '18:00'], ['Вт, Чт', '16:00'], ['Вт, Чт', '18:00']] },
       ],
-    },
-    english: {
-      color: '#E06BAA',
-      items: [
-        { id: 'eng-kids', title: 'English for Kids', age: '3–5 років', schedule: 'Вт, Чт · 10:00', price: 'Уточнюється', bg: '#FCE8F2',
-          short: 'Англійська через пісні, ігри та казки.',
-          desc: 'Перші слова та фрази англійською в ігровій формі — без стресу та зубріння.' },
-        { id: 'eng-school', title: 'Англійська для дошкільнят', age: '5–7 років', schedule: 'Пн, Ср · 16:30', price: 'Уточнюється', bg: '#FFF1CC',
-          short: 'Лексика, вимова та перші речення.',
-          desc: 'Підготовка до шкільної програми: словниковий запас, вимова, діалоги та читання.' },
-        { id: 'eng-speak', title: 'Speaking Club', age: '6–9 років', schedule: 'Сб · 11:00', price: 'Уточнюється', bg: '#EAF4E1',
-          short: 'Розмовна практика у дружній атмосфері.',
-          desc: 'Ігри, рольові ситуації та проєкти, щоб діти не боялися говорити англійською.' },
+      prices: [['Перше пробне заняття', '250 грн'], ['Абонемент · 8 занять', '2300 грн'], ['Разове заняття', '400 грн'], ['Індивідуальне заняття', '500 грн']] },
+
+    { id: 'english', title: 'Англійська мова', age: '3–9 років', bg: '#FCE8F2', img: 'assets/img/english.jpg',
+      short: 'Лексика, граматика, читання й письмо — для дошкільнят і учнів 1–3 класів.',
+      program: 'Вивчення лексики за темами; граматики та відповідних конструкцій; письмо, читання та переклад.',
+      duration: '45 хв', group: 'до 8 дітей', from: '250 грн',
+      schedule: [
+        { title: 'Дошкільнята (3,5–5 років)', rows: [['Вт, Чт', '18:00']] },
+        { title: 'За рік до 1 класу (5–6 років)', rows: [['Пн, Ср', '16:00'], ['Вт, Чт', '17:00']] },
+        { title: '1 клас', rows: [['Пн, Ср', '15:45'], ['Вт, Чт', '15:00']] },
+        { title: '2 клас', rows: [['Вт, Чт', '14:00'], ['Ср, Пт', '14:00']] },
+        { title: '3 клас', rows: [['Вт, Пт', '08:50']] },
       ],
-    },
-    dev: {
-      color: '#6AAA45',
-      items: [
-        { id: 'school-prep', title: 'Підготовка до школи', age: '5–6 років', schedule: 'Пн, Ср, Пт · 17:00', price: 'Уточнюється', bg: '#E3E9F8',
-          short: 'Читання, письмо, лічба та логіка.',
-          desc: 'Комплексна програма: грамота, математика, логіка, увага та впевненість перед першим класом.' },
-        { id: 'art', title: 'Творча майстерня', age: '3–7 років', schedule: 'Вт, Чт · 17:00', price: 'Уточнюється', bg: '#FFF1CC',
-          short: 'Малювання, ліплення та аплікація.',
-          desc: 'Розвиток дрібної моторики, фантазії та смаку через різні художні техніки.' },
-        { id: 'logo', title: 'Логопед', age: '3–7 років', schedule: 'За записом', price: 'Уточнюється', bg: '#FCE8F2',
-          short: 'Індивідуальні заняття з розвитку мовлення.',
-          desc: 'Діагностика та корекція звуковимови, розвиток зв’язного мовлення.' },
-      ],
-    },
-  };
-  const allCourses = Object.values(COURSES).flatMap((g) => g.items);
+      prices: [['Перше пробне заняття', '250 грн'], ['Абонемент · 8 занять', '2300 грн'], ['Разове заняття', '400 грн'], ['Індивідуальне заняття', '500 грн'], ['Парне заняття', '800 грн']] },
+    { id: 'gpd', title: 'Група продовженого дня', age: 'молодші школярі', bg: '#EAF4E1', img: 'assets/img/gpd.jpg',
+      short: 'Після уроків — домашні завдання під наглядом педагога, відпочинок і спілкування.',
+      program: 'Зручно для батьків, які працюють допізна: після шкільного дня дитина перебуває під наглядом педагогів, виконує домашні завдання з їхньою допомогою, відпочиває та спілкується з однолітками.',
+      duration: '3 год', from: '400 грн',
+      schedule: [{ rows: [['Пн–Пт', '13:00–16:00']] }],
+      prices: [['Перший пробний день', '400 грн'], ['Абонемент · 20 днів', '5100 грн'], ['Разове відвідування', '600 грн']] },
+  ];
+  // Порядок показу: пріоритетні → садочок → творчі додаткові
+  const ORDER = ['school-prep', 'english', 'gpd', 'minisad', 'nursery', 'early', 'lego', 'travel', 'drawing'];
+  const allCourses = ORDER.map((id) => COURSES.find((c) => c.id === id)).filter(Boolean);
 
   /* =========================================================
      HERO: слова заголовка + сад
@@ -183,31 +211,31 @@
   const PALETTE = [['#6AAA45', '#E06BAA'], ['#FFC94A', '#253F8C'], ['#E06BAA', '#6AAA45']];
 
   const cardsEl = $('#cards');
-  function renderCards(key) {
-    cardsEl.innerHTML = COURSES[key].items.map((c, i) => `
-      <button class="card" data-course="${c.id}" aria-haspopup="dialog">
+  const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  function renderCards() {
+    cardsEl.innerHTML = allCourses.map((c, i) => `
+      <button class="card reveal" data-course="${c.id}" aria-haspopup="dialog">
         <div class="card__art" style="--c:${c.bg}" aria-hidden="true">${c.img
-          ? `<img src="${c.img}" alt="" width="1200" height="800" loading="lazy" decoding="async">`
-          : SHAPES[i % 3](PALETTE[i % 3])}</div>
+          ? `<img src="${c.img}" alt="" loading="lazy" decoding="async">`
+          : SHAPES[i % 3](PALETTE[i % 3])}<span class="card__badge">${esc(c.age)}</span></div>
         <div class="card__body">
-          <h3>${c.title}</h3>
-          <span class="card__age">${c.age}</span>
-          <p class="card__desc">${c.short}</p>
-          <span class="card__more">Детальніше <svg class="ic"><use href="#i-up"/></svg></span>
+          <h3>${esc(c.title)}</h3>
+          <p class="card__desc">${esc(c.short)}</p>
+          ${c.duration || c.group ? `<ul class="card__meta">
+            ${c.duration ? `<li><svg class="ic"><use href="#i-clock"/></svg>${esc(c.duration)}</li>` : ''}
+            ${c.group ? `<li><svg class="ic"><use href="#i-users"/></svg>${esc(c.group)}</li>` : ''}
+          </ul>` : ''}
+          <span class="card__more"><span>Пробне — <b>${esc(c.from)}</b></span><span class="card__link">Детальніше <svg class="ic"><use href="#i-up"/></svg></span></span>
         </div>
-      </button>`).join('');
+      </button>`).join('') + `
+      <a class="card card--cta reveal" href="#signup">
+        <span class="card__cta-ic" aria-hidden="true">🌱</span>
+        <h3>Не знаєте, що обрати?</h3>
+        <p class="card__desc">Запишіться на пробне заняття — підкажемо програму за віком і характером дитини.</p>
+        <span class="btn btn--navy">Записатися <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </a>`;
   }
-
-  const pill = $('.tabs__pill');
-  $$('.tab').forEach((tab, idx) => {
-    tab.addEventListener('click', () => {
-      $$('.tab').forEach((t) => { t.classList.toggle('is-active', t === tab); t.setAttribute('aria-selected', t === tab); });
-      pill.style.transform = `translateX(${idx * 100}%)`;
-      pill.style.background = COURSES[tab.dataset.tab].color;
-      renderCards(tab.dataset.tab);
-    });
-  });
-  renderCards('minisad');
+  renderCards();
 
   let lastFocus = null;
   function openModal(modal) {
@@ -228,16 +256,22 @@
   let currentCourse = null;
   cardsEl.addEventListener('click', (e) => {
     const card = e.target.closest('.card');
-    if (!card) return;
+    if (!card || !card.dataset.course) return;
     const c = allCourses.find((x) => x.id === card.dataset.course);
     currentCourse = c;
     $('#cm-head').style.background = c.bg;
     $('#cm-title').textContent = c.title;
-    $('#cm-age-sub').textContent = `Для дітей ${c.age}`;
-    $('#cm-desc').textContent = c.desc;
-    $('#cm-age').textContent = c.age;
-    $('#cm-schedule').textContent = c.schedule;
-    $('#cm-price').textContent = c.price;
+    $('#cm-age-sub').textContent = /\d/.test(c.age) ? `Для дітей ${c.age}` : `Для дітей: ${c.age}`;
+    $('#cm-desc').textContent = c.program;
+    $('#cm-duration').textContent = c.duration || '';
+    $('#cm-group').textContent = c.group || '';
+    $('#cm-duration').parentElement.hidden = !c.duration;
+    $('#cm-group').parentElement.hidden = !c.group;
+    $('.facts', courseModal).hidden = !c.duration && !c.group;
+    $('#cm-schedule').innerHTML = !c.schedule ? '<p class="sched__none">Розклад уточнюйте в адміністратора — підберемо зручний час.</p>' : c.schedule.map((g) => `
+      ${g.title ? `<p class="sched__title">${esc(g.title)}</p>` : ''}
+      <ul class="sched__rows">${g.rows.map(([d, t, note]) => `<li><b>${esc(d)}</b><span>${esc(t)}</span>${note ? `<small>${esc(note)}</small>` : ''}</li>`).join('')}</ul>`).join('');
+    $('#cm-price').innerHTML = c.prices.map(([k, v]) => `<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join('');
     openModal(courseModal);
   });
 
@@ -255,11 +289,140 @@
   }
 
   /* =========================================================
+     Карусель відгуків: безкінечна (зациклена), кнопки, крапки, автопрокрутка.
+     Відгуки дублюються до і після оригіналів; коли стрічка доїжджає до копії,
+     вона непомітно перестрибує на такий самий оригінал.
+     ========================================================= */
+  $$('[data-carousel]').forEach((root) => {
+    const track = $('.carousel__track', root);
+    const originals = [...track.children];
+    const n = originals.length;
+    const dotsEl = $('.carousel__dots', root);
+    if (n < 2) return;
+
+    const clone = (el) => { const c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.classList.add('is-clone'); return c; };
+    originals.slice().reverse().forEach((el) => track.prepend(clone(el)));
+    originals.forEach((el) => track.append(clone(el)));
+    const all = [...track.children]; // [копії n] [оригінали n] [копії n]
+
+    const step = () => {
+      const d = all[1].offsetLeft - all[0].offsetLeft;
+      return d > 0 ? d : (track.clientWidth || 1);
+    };
+    const pos = () => Math.round(track.scrollLeft / step()) || 0;      // індекс у всій стрічці
+    const real = () => ((pos() - n) % n + n) % n;                        // індекс відгуку 0..n-1
+
+    const jump = (i) => {                                                // миттєво, без анімації
+      track.style.scrollBehavior = 'auto';
+      track.style.scrollSnapType = 'none';
+      track.scrollLeft = i * step();
+      track.offsetLeft; // примусовий reflow
+      track.style.scrollSnapType = '';
+      track.style.scrollBehavior = '';
+    };
+    const go = (i) => track.scrollTo({ left: i * step(), behavior: reduce ? 'auto' : 'smooth' });
+
+    // Коли прокрутка зупинилась у зоні копій — повертаємось у середину (оригінали)
+    const normalize = () => {
+      const p = pos();
+      if (p < n) jump(p + n);
+      else if (p >= 2 * n) jump(p - n);
+    };
+
+    dotsEl.innerHTML = originals.map(() => '<span></span>').join('');
+    const updateDots = () => { const i = real(); [...dotsEl.children].forEach((d, k) => d.classList.toggle('is-active', k === i)); };
+
+    let idle = 0, raf = 0;
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(updateDots);
+      clearTimeout(idle); idle = setTimeout(normalize, 140);
+    }, { passive: true });
+
+    const move = (dir) => { normalize(); go(pos() + dir); };
+    $$('.carousel__btn', root).forEach((b) => b.addEventListener('click', () => { move(Number(b.dataset.dir)); restart(); }));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); move(e.key === 'ArrowRight' ? 1 : -1); restart(); }
+    });
+
+    const init = () => { jump(n + real()); updateDots(); };
+    jump(n);
+    addEventListener('load', init);
+    addEventListener('resize', init);
+    updateDots();
+
+    // Автопрокрутка кожні 6 с; пауза при наведенні, фокусі та дотику
+    let timer = 0, paused = false;
+    const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => { if (!paused && !document.hidden) move(1); }, 6000); };
+    root.addEventListener('mouseenter', () => { paused = true; });
+    root.addEventListener('mouseleave', () => { paused = false; });
+    root.addEventListener('focusin', () => { paused = true; });
+    root.addEventListener('focusout', () => { paused = false; });
+    track.addEventListener('touchstart', () => { paused = true; restart(); }, { passive: true });
+    track.addEventListener('touchend', () => { setTimeout(() => { paused = false; }, 4000); }, { passive: true });
+    restart();
+  });
+
+  /* =========================================================
      Форма запису
      ========================================================= */
   const form = $('#signup-form');
   const select = $('#course-select');
   select.insertAdjacentHTML('beforeend', allCourses.map((c) => `<option value="${c.id}">${c.title}</option>`).join(''));
+
+  /* =========================================================
+     Анонс майстер-класу (дані з #promo-data, у WP — з адмінки)
+     ========================================================= */
+  (() => {
+    const box = $('#promo');
+    let data = null;
+    try { data = JSON.parse(($('#promo-data') || {}).textContent || 'null'); } catch (e) { data = null; }
+    if (!box || !data || !data.title) return;
+    if (data.ends && new Date(data.ends) < new Date()) return;
+
+    const KEY = `rz-promo-min:${data.id || data.title}`;
+    const store = {
+      get: () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } },
+      set: (v) => { try { v ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) { /* ігноруємо */ } },
+    };
+
+    box.innerHTML = `
+      <div class="promo__card" role="dialog" aria-labelledby="promo-title">
+        <button class="promo__close" type="button" aria-label="Згорнути анонс">✕</button>
+        ${data.image ? `<div class="promo__img"${data.imagePosition ? ` style="--pos:${esc(data.imagePosition)}"` : ''}><img src="${esc(data.image)}" alt="" loading="lazy" decoding="async"></div>` : ''}
+        <div class="promo__body">
+          <span class="promo__tag">✨ Майстер-клас${data.date ? ` · ${esc(data.date)}` : ''}</span>
+          <h3 id="promo-title">${esc(data.title)}</h3>
+          ${data.description ? `<p>${esc(data.description)}</p>` : ''}
+          <div class="promo__foot">
+            ${data.price ? `<b class="promo__price">${esc(data.price)}</b>` : ''}
+            <button class="btn btn--pink promo__btn" type="button">Записатися <svg class="ic"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <button class="promo__pill" type="button" aria-label="Відкрити анонс: ${esc(data.title)}">
+        <span class="promo__pill-dot" aria-hidden="true"></span>🎨 Майстер-клас
+      </button>`;
+
+    const setMin = (min) => { box.classList.toggle('is-min', min); store.set(min); };
+    $('.promo__close', box).addEventListener('click', () => setMin(true));
+    $('.promo__pill', box).addEventListener('click', () => setMin(false));
+
+    // «Записатися»: додаємо подію в список напрямків форми й переходимо до форми
+    $('.promo__btn', box).addEventListener('click', () => {
+      const val = `promo:${data.id || 'event'}`;
+      if (!select.querySelector(`option[value="${CSS.escape(val)}"]`)) {
+        select.insertAdjacentHTML('afterbegin', `<option value="${esc(val)}">Майстер-клас: ${esc(data.title)}</option>`);
+      }
+      form.hidden = false; $('.form-success').hidden = true;
+      select.value = val;
+      setMin(true);
+      $('#signup').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      setTimeout(() => form.elements.name.focus({ preventScroll: true }), 700);
+    });
+
+    box.classList.toggle('is-min', store.get());
+    setTimeout(() => { box.hidden = false; requestAnimationFrame(() => box.classList.add('is-in')); }, reduce ? 0 : 2500);
+  })();
 
   $('#cm-signup').addEventListener('click', () => {
     closeModal(courseModal, false);
