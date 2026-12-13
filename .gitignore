@@ -6,3 +6,5 @@ assets/brand/
 
 # Оригінали фото (важкі) — на сайті використовуються оптимізовані копії з assets/img/
 foto/
+# Тема WordPress — в окремому приватному репозиторії rozumnychka-wp-theme
+wp-theme/

@@ -623,3 +623,7 @@ body.no-scroll { overflow: hidden; }
 /* Карусель педагогів */
 .carousel--team .carousel__track { padding-block: 14px 10px; }
 .carousel--team .person { padding: 0 6px; }
+
+/* Форма: помилка відправки та пастка для ботів (WordPress) */
+.form__error { margin: 0; padding: 10px 14px; border-radius: 12px; background: #FDECEA; color: #B3261E; font-weight: 700; font-size: .92rem; }
+.form__hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

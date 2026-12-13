@@ -83,7 +83,12 @@
   ];
   // Порядок показу: пріоритетні → садочок → творчі додаткові
   const ORDER = ['school-prep', 'english', 'gpd', 'minisad', 'nursery', 'early', 'lego', 'travel', 'drawing'];
-  const allCourses = ORDER.map((id) => COURSES.find((c) => c.id === id)).filter(Boolean);
+  // У WordPress напрямки приходять з адмінки (<script id="courses-data">) уже в потрібному порядку
+  const readJSON = (sel) => { try { return JSON.parse(($(sel) || {}).textContent || 'null'); } catch (e) { return null; } };
+  const wpCourses = readJSON('#courses-data');
+  const allCourses = Array.isArray(wpCourses)
+    ? wpCourses
+    : ORDER.map((id) => COURSES.find((c) => c.id === id)).filter(Boolean);
 
   /* =========================================================
      HERO: слова заголовка + сад
@@ -192,7 +197,7 @@
 
   // Сонце обертається при скролі
   const sun = $('.sun');
-  addEventListener('scroll', () => { if (scrollY < innerHeight * 1.2) sun.style.rotate = `${scrollY * 0.15}deg`; }, { passive: true });
+  if (sun) addEventListener('scroll', () => { if (scrollY < innerHeight * 1.2) sun.style.rotate = `${scrollY * 0.15}deg`; }, { passive: true });
 
   /* =========================================================
      Напрямки: таби + картки + модалка
@@ -210,14 +215,14 @@
   ];
   const PALETTE = [['#6AAA45', '#E06BAA'], ['#FFC94A', '#253F8C'], ['#E06BAA', '#6AAA45']];
 
-  const cardsEl = $('#cards');
+  const cardsEl = $('#cards') || document.createElement('div');
   const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   function renderCards() {
     cardsEl.innerHTML = allCourses.map((c, i) => `
-      <button class="card reveal" data-course="${c.id}" aria-haspopup="dialog" style="--i:${i}">
-        <div class="card__art" style="--c:${c.bg}" aria-hidden="true">${c.img
-          ? `<img src="${c.img}" alt="" loading="lazy" decoding="async">`
-          : SHAPES[i % 3](PALETTE[i % 3])}<span class="card__badge">${esc(c.age)}</span></div>
+      <button class="card reveal" data-course="${esc(c.id)}" aria-haspopup="dialog" style="--i:${i}">
+        <div class="card__art" style="--c:${esc(c.bg || '#E3E9F8')}" aria-hidden="true">${c.img
+          ? `<img src="${esc(c.img)}" alt="" loading="lazy" decoding="async">`
+          : SHAPES[i % 3](PALETTE[i % 3])}${c.age ? `<span class="card__badge">${esc(c.age)}</span>` : ''}</div>
         <div class="card__body">
           <h3>${esc(c.title)}</h3>
           <p class="card__desc">${esc(c.short)}</p>
@@ -225,7 +230,7 @@
             ${c.duration ? `<li><svg class="ic"><use href="#i-clock"/></svg>${esc(c.duration)}</li>` : ''}
             ${c.group ? `<li><svg class="ic"><use href="#i-users"/></svg>${esc(c.group)}</li>` : ''}
           </ul>` : ''}
-          <span class="card__more"><span>Пробне — <b>${esc(c.from)}</b></span><span class="card__link">Детальніше <svg class="ic"><use href="#i-up"/></svg></span></span>
+          <span class="card__more"><span>${c.from ? `Пробне — <b>${esc(c.from)}</b>` : ''}</span><span class="card__link">Детальніше <svg class="ic"><use href="#i-up"/></svg></span></span>
         </div>
       </button>`).join('');
   }
@@ -282,19 +287,22 @@
     if (!card || !card.dataset.course) return;
     const c = allCourses.find((x) => x.id === card.dataset.course);
     currentCourse = c;
-    $('#cm-head').style.background = c.bg;
+    $('#cm-head').style.background = c.bg || '';
     $('#cm-title').textContent = c.title;
-    $('#cm-age-sub').textContent = /\d/.test(c.age) ? `Для дітей ${c.age}` : `Для дітей: ${c.age}`;
+    $('#cm-age-sub').textContent = !c.age ? '' : /\d/.test(c.age) ? `Для дітей ${c.age}` : `Для дітей: ${c.age}`;
     $('#cm-desc').textContent = c.program;
     $('#cm-duration').textContent = c.duration || '';
     $('#cm-group').textContent = c.group || '';
     $('#cm-duration').parentElement.hidden = !c.duration;
     $('#cm-group').parentElement.hidden = !c.group;
     $('.facts', courseModal).hidden = !c.duration && !c.group;
-    $('#cm-schedule').innerHTML = !c.schedule ? '<p class="sched__none">Розклад уточнюйте в адміністратора — підберемо зручний час.</p>' : c.schedule.map((g) => `
+    $('#cm-schedule').innerHTML = !(c.schedule && c.schedule.length) ? '<p class="sched__none">Розклад уточнюйте в адміністратора — підберемо зручний час.</p>' : c.schedule.map((g) => `
       ${g.title ? `<p class="sched__title">${esc(g.title)}</p>` : ''}
-      <ul class="sched__rows">${g.rows.map(([d, t, note]) => `<li><b>${esc(d)}</b><span>${esc(t)}</span>${note ? `<small>${esc(note)}</small>` : ''}</li>`).join('')}</ul>`).join('');
-    $('#cm-price').innerHTML = c.prices.map(([k, v]) => `<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join('');
+      <ul class="sched__rows">${(g.rows || []).map(([d, t, note]) => `<li><b>${esc(d)}</b><span>${esc(t)}</span>${note ? `<small>${esc(note)}</small>` : ''}</li>`).join('')}</ul>`).join('');
+    const hasPrices = !!(c.prices && c.prices.length);
+    $('#cm-price').hidden = !hasPrices;
+    $('#cm-price').previousElementSibling.hidden = !hasPrices;
+    $('#cm-price').innerHTML = (c.prices || []).map(([k, v]) => `<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join('');
     openModal(courseModal);
   });
 
@@ -390,7 +398,7 @@
      ========================================================= */
   const form = $('#signup-form');
   const select = $('#course-select');
-  select.insertAdjacentHTML('beforeend', allCourses.map((c) => `<option value="${c.id}">${c.title}</option>`).join(''));
+  select.insertAdjacentHTML('beforeend', allCourses.map((c) => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join(''));
 
   /* =========================================================
      Анонс майстер-класу (дані з #promo-data, у WP — з адмінки)
@@ -449,7 +457,8 @@
     setTimeout(() => { box.hidden = false; requestAnimationFrame(() => box.classList.add('is-in')); }, reduce ? 0 : 2500);
   })();
 
-  $('#cards-cta').addEventListener('click', () => {
+  const cardsCta = $('#cards-cta');
+  if (cardsCta) cardsCta.addEventListener('click', () => {
     form.hidden = false; $('.form-success').hidden = true;
     select.value = '';
   });
@@ -495,16 +504,43 @@
     });
     if (!ok) return;
 
-    // TODO: відправка заявки (Telegram-бот / email / CRM) — дані: new FormData(form)
     const btn = $('.btn--send', form);
+    if (btn.disabled) return;
     btn.classList.add('is-sending');
-    setTimeout(() => {
+    btn.disabled = true;
+    const errEl = $('.form__error', form);
+    if (errEl) errEl.hidden = true;
+
+    const done = () => {
       form.hidden = true;
       $('.form-success').hidden = false;
-      btn.classList.remove('is-sending');
       const r = $('.form-card').getBoundingClientRect();
       confetti(r.left + r.width / 2, r.top + 80);
-    }, reduce ? 0 : 700);
+    };
+    const finish = () => { btn.classList.remove('is-sending'); btn.disabled = false; };
+
+    // У WordPress форма має data-endpoint (admin-ajax) — заявка йде на сервер, звідти в Telegram.
+    // Без endpoint (статична демо-версія) — лише показуємо «Дякуємо».
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) { setTimeout(() => { finish(); done(); }, reduce ? 0 : 700); return; }
+
+    const fd = new FormData(form);
+    const opt = select.selectedOptions[0];
+    fd.append('course_title', opt && opt.value ? opt.textContent.trim() : '');
+    const minDelay = new Promise((r) => setTimeout(r, reduce ? 0 : 700));
+    fetch(endpoint, { method: 'POST', body: fd, credentials: 'same-origin' })
+      .then((r) => r.json().catch(() => ({})))
+      .then((res) => minDelay.then(() => {
+        finish();
+        if (res && res.success) { done(); return; }
+        const msg = (res && res.data && res.data.message) || 'Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам у Viber / Telegram.';
+        if (errEl) { errEl.textContent = msg; errEl.hidden = false; } else alert(msg);
+      }))
+      .catch(() => minDelay.then(() => {
+        finish();
+        const msg = 'Немає зв’язку із сервером. Перевірте інтернет і спробуйте ще раз.';
+        if (errEl) { errEl.textContent = msg; errEl.hidden = false; } else alert(msg);
+      }));
   });
   $('#form-again').addEventListener('click', () => {
     form.reset(); form.hidden = false; $('.form-success').hidden = true;
@@ -580,8 +616,9 @@
     header.classList.toggle('is-scrolled', scrollY > 20);
     const y = scrollY + innerHeight * 0.4;
     let current = '';
-    spyIds.forEach((id) => { if (document.getElementById(id).offsetTop <= y) current = id; });
-    if ($('#signup').offsetTop <= y && $('#contacts').offsetTop > y) current = '';
+    spyIds.forEach((id) => { const s = document.getElementById(id); if (s && s.offsetTop <= y) current = id; });
+    const su = $('#signup'), ct = $('#contacts');
+    if (su && ct && su.offsetTop <= y && ct.offsetTop > y) current = '';
     navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${current}`));
   }
   addEventListener('scroll', onScroll, { passive: true });
@@ -616,5 +653,6 @@
   }, { threshold: 0.15 });
   $$('.reveal').forEach((el) => io.observe(el));
 
-  $('#year').textContent = new Date().getFullYear();
+  const yearEl = $('#year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();

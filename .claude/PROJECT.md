@@ -99,3 +99,47 @@ Breakpoints: 1024 (планшет landscape), 860 (планшет / бургер
 - [ ] Відправка форми (Telegram-бот / email / CRM).
 - [ ] Оновити JSON-LD, canonical, sitemap після визначення домену.
 - [ ] Можливо — маскот-книжка (референси в `assets/brand/`).
+
+## WordPress-тема (`wp-theme/rozumnychka/`) — з 13.12.2026
+Статичний сайт (GitHub Pages) лишається; тема — та сама верстка, контент з адмінки. Правила оформлення теми — `CLAUDE.md` у корені проєкту. Потрібні **ACF PRO** і **Contact Form 7** (без них — повідомлення в адмінці). PHP ≥ 8.1.
+
+**Рішення замовниці (13.12.2026):** форма — через CF7 + власний хук для Telegram; без додаткових плагінів (Flamingo тощо) — заявки зберігаються в CPT «Заявки»; весь контент секцій — у полях сторінки «Головна» (лендінг, сторінку опцій «Секції» не робимо); педагоги й цифри — заглушки до отримання реальних даних.
+
+**Структура теми:**
+| Файл / тека | Що |
+|---|---|
+| `исходники/` | еталон (статика з коміту 068ad42 + `assets/img/`) — **тільки читати**; з нього ж імпорт фото |
+| `main.css` | точна копія `исходники/css/style.css` |
+| `style-theme.css` | лише WP-доповнення: стилі CF7 (пігулки способу зв’язку, згода, помилки), хлібні крихти |
+| `main.js` | `исходники/js/main.js`, адаптований: напрямки з `#courses-data`, картки й анонс рендерить PHP, відправку робить CF7 |
+| `style-theme.js` | стан кнопки «надсилається», після `wpcf7mailsent` — блок «Дякуємо» + конфеті |
+| `templates/home-template.php` | шаблон «Головна (лендінг)»: виводить лише увімкнені секції, хвилі — кольором наступної показаної |
+| `templates/inc/*-section.php` | hero, about, directions, why, team, space, reviews, signup, contacts, course-modal, promo, sprite |
+| `includes/` | `helpers.php`, `cpt.php` (колонки списків, заявки), `acf.php` (шлях acf-json, кнопки Telegram), `form.php` (хуки CF7 + Telegram), `import.php` (стартовий імпорт) |
+| `acf-json/` | 5 типів записів, групи полів, 2 сторінки опцій — усе редагується в ACF UI |
+
+**Адмінка:**
+| Меню | Що |
+|---|---|
+| Сторінки → Головна | вертикальні вкладки по секціях; у кожній «Показувати секцію» (`<секція>_enabled`). Вимкнена секція не виводиться в HTML, зникають і посилання на неї (меню, кнопки), нумерація «01 / …» перераховується |
+| General Settings | Контакти (телефон, Viber, Telegram), Адреси (адреса, години, дані для Schema), Карта (можна вставити весь iframe), Соціальні мережі (repeater), Заявки → Telegram, Логотип і підвал. SEO (опис, картинка для соцмереж) — у блоці Yoast на «Головній» |
+| Слова і фрази | 25 коротких текстів інтерфейсу, імена полів `*_txt` |
+| Контактна форма (CF7) | форма «Запис на пробне заняття» (мітка `_rz_form=signup`); на «Головній» вибирається полем «Форма запису» — ID у шаблонах не зашитий |
+| Напрямки / Педагоги / Відгуки | поле «Порядок»; фото — ID вкладення |
+| Майстер-класи (`rz_event`) | «Показувати на сайті» (`show`), «прибрати після» (дата); показується найближчий незавершений увімкнений |
+| Заявки (`rz_lead`) | усі заявки з форми; нові = «На розгляді» (лічильник у меню) |
+| Меню | області primary (шапка), footer, legal |
+
+Порожнє поле = елемент не виводиться (запасних текстів у PHP немає).
+
+**Форма → Telegram:** `includes/form.php`. `wpcf7_spam` — поле-пастка `website` + ліміт 5 заявок/10 хв з IP; `wpcf7_before_send_mail` — зберігає заявку в «Заявки» і шле в Telegram. Пункти «Напрямок» — з записів (`data:rz_courses`), першим — активний майстер-клас. Телефон — 12 цифр. Токен: `define('RZ_TG_TOKEN','…')` / `RZ_TG_CHAT` у wp-config.php або поля в General Settings → Заявки → Telegram (там кнопки «Знайти Chat ID» і «Надіслати тестову заявку»). Лист CF7 іде на e-mail адміністратора сайту.
+
+**SEO і Yoast:** description, OG і title — лише Yoast (блок на «Головній»; імпорт заповнює опис, якщо порожній). Вкладки SEO в General Settings немає. Схему ChildCare (адреса, телефон, години з General Settings, опис з Yoast) тема виводить завжди, крім Rank Math / Yoast Local SEO. Хлібні крихти — `do_action( 'breadcrumbs' )` у `page.php` → Yoast.
+
+**Встановлення на новий сайт:** `wp-theme/rozumnychka.zip` → Теми → Завантажити → Активувати → ACF PRO + CF7 → у банері «Імпортувати стартовий контент» (сторінка «Головна» з полями, напрямки, педагоги, відгуки, майстер-клас, privacy/offer, форма CF7, меню, General Settings, фрази). Імпорт ідемпотентний: заповнює лише порожні поля, фото не дублює (`_rz_source`). Постійні посилання: «Назва запису».
+Zip: `cd wp-theme && rm -f rozumnychka.zip && zip -qr rozumnychka.zip rozumnychka -x "*.DS_Store"`
+
+**Локальний сайт (Local):** http://rozumnychka.local (ID у Local `hPgv5B-Il`, WP 7.2, **PHP 8.3.17**, nginx, MySQL 8). Тема — **симлінк** `~/Local Sites/rozumnychka/app/public/wp-content/themes/rozumnychka → wp-theme/rozumnychka`. ACF PRO 6.6.2; CF7 6.2.6 (потребує PHP ≥ 8.3); Yoast SEO 29, Classic Editor, Cyr-To-Lat, SVG Support, WebP Express (не налаштований; працює лише на Apache/LiteSpeed). На хостингу ставити PHP 8.3+. Мова uk, Europe/Kyiv, `/%postname%/`. Бекапи БД/теми — `~/Local Sites/rozumnychka/backups/`.
+wp-cli (сайт запущений у Local): `php -d mysqli.default_socket="$HOME/Library/Application Support/Local/run/hPgv5B-Il/mysql/mysqld.sock" wp-cli.phar …` у `app/public` (або «Site shell» у Local).
+
+**Чекаємо від замовниці:** реальні педагоги й цифри, токен Telegram-бота + chat_id, п. 5.4 договору, картинку для соцмереж (1200×630).
